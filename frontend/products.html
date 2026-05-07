@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | PRECIS - Precision Manufacturing</title>
+    <meta name="description" content="Browse PRECIS Manufacturing's catalog of engineered components: CNC parts, bearings, fasteners, gears and shafts.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="products.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">P</span>
+                <div class="logo-text">
+                    <h1>PRECIS</h1>
+                    <p>PRECISION MFG.</p>
+                </div>
+            </a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link active">Products</a>
+            <a href="chat.html" class="nav-link text-blue"><i class="fa-regular fa-comment-dots"></i> AI Chat</a>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="cart-icon" id="cart-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="signin.html" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="products-page">
+        <!-- Catalog Section -->
+        <section class="catalog-section">
+            <div class="catalog-header">
+                <span class="catalog-label">CATALOG</span>
+                <h1 class="catalog-title">All components</h1>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="filters-container">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="bearings">Bearings</button>
+                    <button class="filter-btn" data-filter="cnc-parts">CNC Parts</button>
+                    <button class="filter-btn" data-filter="fasteners">Fasteners</button>
+                    <button class="filter-btn" data-filter="gears">Gears</button>
+                    <button class="filter-btn" data-filter="shafts">Shafts</button>
+                </div>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Search SKU, name…" id="search-input">
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Bearings -->
+                <div class="product-card" data-category="bearings" data-sku="BR-6204-ZZ" data-name="Precision Ball Bearing 6204-ZZ">
+                    <div class="product-image">
+                        <img src="assets/images/bearings.png" alt="Precision Ball Bearing 6204-ZZ">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">BEARINGS <span class="dot">•</span> BR-6204-ZZ</div>
+                        <h3 class="product-name">Precision Ball Bearing 6204-ZZ</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$12.50</span>
+                            <span class="product-stock">STOCK 240</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bearings Detail -->
+                <div class="product-card" data-category="bearings" data-sku="BR-6205-2RS" data-name="Sealed Ball Bearing 6205-2RS">
+                    <div class="product-image">
+                        <img src="assets/images/bearing_detail.png" alt="Sealed Ball Bearing 6205-2RS">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">BEARINGS <span class="dot">•</span> BR-6205-2RS</div>
+                        <h3 class="product-name">Sealed Ball Bearing 6205-2RS</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$14.90</span>
+                            <span class="product-stock">STOCK 189</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gears -->
+                <div class="product-card" data-category="gears" data-sku="GR-SPUR-M2-40" data-name="Spur Gear M2, 40 Teeth">
+                    <div class="product-image">
+                        <img src="assets/images/gears.png" alt="Spur Gear M2, 40 Teeth">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">GEARS <span class="dot">•</span> GR-SPUR-M2-40</div>
+                        <h3 class="product-name">Spur Gear M2, 40 Teeth</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$32.00</span>
+                            <span class="product-stock">STOCK 75</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CNC Parts -->
+                <div class="product-card" data-category="cnc-parts" data-sku="CNC-SHSG-TI-50" data-name="Titanium Bushing 50mm">
+                    <div class="product-image">
+                        <img src="assets/images/bushing_detail.png" alt="Titanium Bushing 50mm">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">CNC PARTS <span class="dot">•</span> CNC-SHSG-TI-50</div>
+                        <h3 class="product-name">Titanium Bushing 50mm</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$190.00</span>
+                            <span class="product-stock">STOCK 18</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CNC Parts - Main -->
+                <div class="product-card" data-category="cnc-parts" data-sku="CNC-MAIN-001" data-name="CNC Precision Parts Kit">
+                    <div class="product-image">
+                        <img src="assets/images/cnc_parts.png" alt="CNC Precision Parts Kit">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">CNC PARTS <span class="dot">•</span> CNC-MAIN-001</div>
+                        <h3 class="product-name">CNC Precision Parts Kit</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$285.00</span>
+                            <span class="product-stock">STOCK 42</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CNC Hero -->
+                <div class="product-card" data-category="cnc-parts" data-sku="CNC-HERO-STD" data-name="Industrial CNC Component Set">
+                    <div class="product-image">
+                        <img src="assets/images/cnc_hero.png" alt="Industrial CNC Component Set">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">CNC PARTS <span class="dot">•</span> CNC-HERO-STD</div>
+                        <h3 class="product-name">Industrial CNC Component Set</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$450.00</span>
+                            <span class="product-stock">STOCK 28</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fasteners -->
+                <div class="product-card" data-category="fasteners" data-sku="FT-HEX-M8" data-name="Hex Head Cap Screw M8">
+                    <div class="product-image">
+                        <img src="assets/images/fasteners.png" alt="Hex Head Cap Screw M8">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">FASTENERS <span class="dot">•</span> FT-HEX-M8</div>
+                        <h3 class="product-name">Hex Head Cap Screw M8</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$0.85</span>
+                            <span class="product-stock">STOCK 5000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shafts -->
+                <div class="product-card" data-category="shafts" data-sku="SH-CS-20-500" data-name="Chromed Linear Shaft 20mm x 500mm">
+                    <div class="product-image">
+                        <img src="assets/images/shaft_detail.png" alt="Chromed Linear Shaft 20mm x 500mm">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">SHAFTS <span class="dot">•</span> SH-CS-20-500</div>
+                        <h3 class="product-name">Chromed Linear Shaft 20mm x 500mm</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$42.00</span>
+                            <span class="product-stock">STOCK 90</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shafts Spline -->
+                <div class="product-card" data-category="shafts" data-sku="SH-SPL-25-300" data-name="Splined Drive Shaft 25mm">
+                    <div class="product-image">
+                        <img src="assets/images/spline_detail.png" alt="Splined Drive Shaft 25mm">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">SHAFTS <span class="dot">•</span> SH-SPL-25-300</div>
+                        <h3 class="product-name">Splined Drive Shaft 25mm</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$78.00</span>
+                            <span class="product-stock">STOCK 55</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shafts Standard -->
+                <div class="product-card" data-category="shafts" data-sku="SH-STD-16-400" data-name="Standard Steel Shaft 16mm x 400mm">
+                    <div class="product-image">
+                        <img src="assets/images/shafts.png" alt="Standard Steel Shaft 16mm x 400mm">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">SHAFTS <span class="dot">•</span> SH-STD-16-400</div>
+                        <h3 class="product-name">Standard Steel Shaft 16mm x 400mm</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$28.50</span>
+                            <span class="product-stock">STOCK 120</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-products" id="no-products" style="display: none;">
+                <p>NO PRODUCTS MATCH FILTER</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">P</span>
+                    <div class="logo-text">
+                        <h1>PRECIS</h1>
+                        <p>PRECISION MFG.</p>
+                    </div>
+                </a>
+                <p class="footer-desc">Engineered components, delivered with tolerance. CNC parts, bearings, fasteners, gears and shafts — ordered conversationally.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>CATALOG</h4>
+                    <a href="#" data-filter="bearings">Bearings</a>
+                    <a href="#" data-filter="gears">Gears</a>
+                    <a href="#" data-filter="cnc-parts">CNC Parts</a>
+                    <a href="#" data-filter="fasteners">Fasteners</a>
+                    <a href="#" data-filter="shafts">Shafts</a>
+                </div>
+                <div class="link-column">
+                    <h4>COMPANY</h4>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">ISO 9001:2015</a>
+                    <a href="#">Shipping Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 PRECIS MANUFACTURING — ALL TOLERANCES RESERVED</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+</body>
+</html>

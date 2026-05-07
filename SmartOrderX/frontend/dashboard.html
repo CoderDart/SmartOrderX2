@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartOrderX - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Chat Sidebar -->
+        <aside class="chat-sidebar glass">
+            <div class="chat-header">
+                <h3>AI Assistant</h3>
+                <span style="font-size: 0.7rem; color: var(--accent)">● Online</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    Hello! I'm your SmartOrderX assistant. You can say things like:
+                    <br><br>
+                    • "Create order for 50 gears"
+                    <br>
+                    • "Set SOX-123 to In Review"
+                    <br>
+                    • "Log note for SOX-123: Quality passed"
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <form id="chatForm" style="display: flex; gap: 0.5rem">
+                    <input type="text" id="chatInput" placeholder="Type a message..." required autocomplete="off">
+                    <button type="submit" style="width: auto; padding: 0.75rem 1rem">Send</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div style="display: flex; align-items: center; gap: 2rem">
+                    <div>
+                        <h1 style="font-size: 1.5rem">Order Dashboard</h1>
+                        <p class="text-dim" id="userGreeting">Welcome back</p>
+                    </div>
+                    <div class="glass" style="padding: 0.5rem 1rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem">
+                        <label for="refDate" style="font-size: 0.8rem; color: var(--accent)">Reference Date:</label>
+                        <input type="date" id="refDate" style="background: transparent; border: none; color: white; cursor: pointer">
+                    </div>
+                </div>
+                <button onclick="auth.logout()" style="width: auto; padding: 0.5rem 1rem; background: #334155">Logout</button>
+            </header>
+
+            <div class="order-grid" id="orderGrid">
+                <!-- Orders will be rendered here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/chat.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        if (!auth.isAuthenticated()) window.location.href = 'index.html';
+
+        // Set greeting
+        const user = auth.getUser();
+        if (user) document.getElementById('userGreeting').textContent = `Welcome back, ${user.full_name || user.email}`;
+
+        // Initial Load
+        dashboard.loadOrders();
+
+        // Chat handling
+        document.getElementById('chatForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            chat.appendMessage(msg, 'user');
+            input.value = '';
+
+            try {
+                const response = await chat.sendMessage(msg);
+                chat.appendMessage(response.reply, 'bot');
+                
+                // If an action was performed, refresh orders
+                if (response.intent !== 'unknown' && response.intent !== 'get_order') {
+                    dashboard.loadOrders();
+                }
+            } catch (err) {
+                chat.appendMessage("Error: Could not reach the server.", 'bot');
+            }
+        };
+    </script>
+</body>
+</html>

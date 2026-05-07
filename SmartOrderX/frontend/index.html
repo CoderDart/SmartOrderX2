@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartOrderX - Login</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Login Card -->
+        <div id="loginCard" class="auth-card glass">
+            <div class="auth-header">
+                <h1>SmartOrderX</h1>
+                <p>Welcome back, please login</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="name@company.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" id="loginBtn">Login</button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <a href="#" onclick="toggleAuth()">Sign up</a>
+            </div>
+        </div>
+
+        <!-- Signup Card -->
+        <div id="signupCard" class="auth-card glass hidden">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Get started with SmartOrderX</p>
+            </div>
+            <form id="signupForm">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" required placeholder="name@company.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" id="signupBtn">Sign Up</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="#" onclick="toggleAuth()">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script>
+        if (auth.isAuthenticated()) window.location.href = 'dashboard.html';
+
+        function toggleAuth() {
+            document.getElementById('loginCard').classList.toggle('hidden');
+            document.getElementById('signupCard').classList.toggle('hidden');
+        }
+
+        document.getElementById('loginForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true; btn.textContent = 'Logging in...';
+            try {
+                await auth.login(
+                    document.getElementById('loginEmail').value,
+                    document.getElementById('loginPassword').value
+                );
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                btn.disabled = false; btn.textContent = 'Login';
+            }
+        };
+
+        document.getElementById('signupForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('signupBtn');
+            btn.disabled = true; btn.textContent = 'Creating...';
+            try {
+                await auth.signup(
+                    document.getElementById('signupEmail').value,
+                    document.getElementById('signupPassword').value,
+                    document.getElementById('signupName').value
+                );
+                alert('Success! Please login.');
+                toggleAuth();
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                btn.disabled = false; btn.textContent = 'Sign Up';
+            }
+        };
+    </script>
+</body>
+</html>

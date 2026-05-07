@@ -1,0 +1,25 @@
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+.env.example
+.env*
+# Optional
+*.env
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

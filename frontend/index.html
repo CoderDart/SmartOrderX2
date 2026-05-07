@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRECIS | Precision Manufacturing</title>
+    <meta name="description" content="PRECIS Manufacturing — Engineered components, delivered with tolerance. CNC parts, bearings, fasteners, gears and shafts — ordered conversationally.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">P</span>
+                <div class="logo-text">
+                    <h1>PRECIS</h1>
+                    <p>PRECISION MFG.</p>
+                </div>
+            </a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="chat.html" class="nav-link text-blue"><i class="fa-regular fa-comment-dots"></i> AI Chat</a>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="cart-icon" id="cart-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="signin.html" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- New Home Hero Section -->
+        <section class="home-hero" id="home-hero">
+            <div class="hero-background"></div>
+            <div class="hero-container">
+                <div class="hero-left">
+                    <p class="tolerance-label"><span class="orange-line"></span> EST. TOLERANCES ±0.005MM</p>
+                    <h1 class="hero-main-title">
+                        Precision components, <span class="text-orange">ordered</span> by conversation <span class="blue-dot">•</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        CNC parts, bearings, fasteners, gears and shafts — engineered to spec and managed by <a href="#" class="precis-ai-link">PRECIS AI</a>, a chatbot that understands your BOM and ships it.
+                    </p>
+                    <div class="hero-cta-buttons">
+                        <button class="btn-browse">Browse catalog <i class="fas fa-arrow-right"></i></button>
+                        <button class="btn-talk"><i class="fa-solid fa-square-check"></i> Talk to PRECIS AI</button>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="terminal-chat">
+                        <div class="terminal-header">
+                            <span class="terminal-title"><span class="blue-dot-small">•</span> PRECIS AI • DEMO</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            <!-- Messages will be typed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stop Clicking Section -->
+        <section class="ai-ordering-section" id="ai-ordering-section">
+            <div class="ai-ordering-left">
+                <p class="section-label">02 / AI ORDERING</p>
+                <h2 class="section-title">
+                    Stop clicking.<br>
+                    Start <span class="text-blue">talking</span>.
+                </h2>
+                <p class="section-description">
+                    PRECIS AI reads your purchase order, finds matching SKUs, applies volume pricing, and places the order — all in one conversation. Your engineers get back to engineering.
+                </p>
+                <button class="btn-launch"><i class="fas fa-bolt"></i> Launch PRECIS AI</button>
+            </div>
+            <div class="ai-ordering-right">
+                <img src="assets/images/cnc_hero.png" alt="CNC Machine precision manufacturing" class="ai-ordering-image">
+            </div>
+        </section>
+
+        <!-- Products Section (Hidden by default, shown on Products page) -->
+        <section class="products-section" id="products-section" style="display: none;">
+            <!-- Hero Banner -->
+            <div class="hero-banner" id="hero-banner">
+                <div class="hero-banner-content">
+                    <div class="hero-label">
+                        <span class="label-number">01</span>
+                        <span class="label-slash">/</span>
+                        <span class="label-text">PRECISION COMPONENTS</span>
+                    </div>
+                    <h2 class="hero-banner-title">
+                        Built to spec.<br>
+                        Delivered <span class="text-orange">on time</span>.
+                    </h2>
+                    <p class="hero-banner-desc">
+                        Industrial-grade bearings, gears, CNC parts, fasteners and shafts. Engineered for performance, priced for volume.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Category Grid -->
+            <section class="products-grid" id="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('assets/images/bearings.png')">
+                        <div class="product-overlay">Bearings</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('assets/images/gears.png')">
+                        <div class="product-overlay">Gears</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('assets/images/cnc_parts.png')">
+                        <div class="product-overlay">CNC Parts</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('assets/images/fasteners.png')">
+                        <div class="product-overlay">Fasteners</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('assets/images/shafts.png')">
+                        <div class="product-overlay">Shafts</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="products-details" id="featured-products">
+                <div class="detail-card" id="product-shaft">
+                    <div class="detail-image" style="background-image: url('assets/images/shaft_detail.png')"></div>
+                    <div class="detail-info">
+                        <div class="detail-category">SHAFTS <span class="dot">•</span> SH-CS-20-500</div>
+                        <h3 class="detail-title">Chromed Linear Shaft 20mm x 500mm</h3>
+                        <div class="detail-price-row">
+                            <span class="detail-price">$42.00</span>
+                            <span class="detail-stock">STOCK 90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-card" id="product-spline">
+                    <div class="detail-image" style="background-image: url('assets/images/spline_detail.png')"></div>
+                    <div class="detail-info">
+                        <div class="detail-category">SHAFTS <span class="dot">•</span> SH-SPL-25-300</div>
+                        <h3 class="detail-title">Splined Drive Shaft 25mm</h3>
+                        <div class="detail-price-row">
+                            <span class="detail-price">$78.00</span>
+                            <span class="detail-stock">STOCK 55</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-card" id="product-bushing">
+                    <div class="detail-image" style="background-image: url('assets/images/bushing_detail.png')"></div>
+                    <div class="detail-info">
+                        <div class="detail-category">CNC PARTS <span class="dot">•</span> CNC-SHSG-TI-50</div>
+                        <h3 class="detail-title">Titanium Bushing 50mm</h3>
+                        <div class="detail-price-row">
+                            <span class="detail-price">$190.00</span>
+                            <span class="detail-stock">STOCK 18</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-card" id="product-bearing">
+                    <div class="detail-image" style="background-image: url('assets/images/bearing_detail.png')"></div>
+                    <div class="detail-info">
+                        <div class="detail-category">BEARINGS <span class="dot">•</span> BR-THRU-51104</div>
+                        <h3 class="detail-title">Thrust Ball Bearing 51104</h3>
+                        <div class="detail-price-row">
+                            <span class="detail-price">$22.00</span>
+                            <span class="detail-stock">STOCK 110</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon">P</span>
+                    <div class="logo-text">
+                        <h1>PRECIS</h1>
+                        <p>PRECISION MFG.</p>
+                    </div>
+                </a>
+                <p class="footer-desc">Engineered components, delivered with tolerance. CNC parts, bearings, fasteners, gears and shafts — ordered conversationally.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>CATALOG</h4>
+                    <a href="#">Bearings</a>
+                    <a href="#">Gears</a>
+                    <a href="#">CNC Parts</a>
+                    <a href="#">Fasteners</a>
+                    <a href="#">Shafts</a>
+                </div>
+                <div class="link-column">
+                    <h4>COMPANY</h4>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">ISO 9001:2015</a>
+                    <a href="#">Shipping Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PRECIS MANUFACTURING — ALL TOLERANCES RESERVED</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

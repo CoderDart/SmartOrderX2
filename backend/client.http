@@ -1,0 +1,185 @@
+### PRECIS Backend API Tests
+### Save as client.http and use with REST Client extension in VS Code
+
+@baseUrl = http://localhost:5000/api
+@token = YOUR_JWT_TOKEN_HERE
+
+### 1. Health Check
+GET {{baseUrl}}/health
+
+### 2. Register New User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "password123",
+  "name": "Test User"
+}
+
+### 3. Login User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "password123"
+}
+
+### 4. Verify Token
+GET {{baseUrl}}/auth/verify
+Authorization: Bearer {{token}}
+
+### 5. Get All Products
+GET {{baseUrl}}/products
+
+### 6. Get Products by Category
+GET {{baseUrl}}/products?category=Bearings
+
+### 7. Search Products
+GET {{baseUrl}}/products?search=bolt
+
+### 8. Get Product Details
+GET {{baseUrl}}/products/1
+
+### 9. Check Product Availability
+GET {{baseUrl}}/products/1/availability
+
+### 10. Get Categories
+GET {{baseUrl}}/products/categories/list
+
+### 11. Add Item to Cart
+POST {{baseUrl}}/cart/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 5,
+  "price": 15.50
+}
+
+### 12. Get Cart
+GET {{baseUrl}}/cart
+Authorization: Bearer {{token}}
+
+### 13. Update Cart Item
+PUT {{baseUrl}}/cart/items/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantity": 10
+}
+
+### 14. Remove Item from Cart
+DELETE {{baseUrl}}/cart/items/1
+Authorization: Bearer {{token}}
+
+### 15. Clear Cart
+DELETE {{baseUrl}}/cart
+Authorization: Bearer {{token}}
+
+### 16. Create Order
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2,
+      "price": 15.50
+    },
+    {
+      "productId": 3,
+      "quantity": 5,
+      "price": 2.50
+    }
+  ],
+  "shippingAddress": "123 Main Street, New York, NY 10001",
+  "paymentMethod": "credit_card"
+}
+
+### 17. Get User Orders
+GET {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+
+### 18. Get Single Order
+GET {{baseUrl}}/orders/ORD-1234567890-ABC123
+Authorization: Bearer {{token}}
+
+### 19. Update Order Status
+PUT {{baseUrl}}/orders/ORD-1234567890-ABC123/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "confirmed"
+}
+
+### 20. Cancel Order
+POST {{baseUrl}}/orders/ORD-1234567890-ABC123/cancel
+Authorization: Bearer {{token}}
+
+### 21. Start Chat Session
+POST {{baseUrl}}/ai/chat/sessions
+Content-Type: application/json
+
+{
+  "topic": "product inquiry"
+}
+
+### 22. Send Chat Message
+POST {{baseUrl}}/ai/chat/sessions/SESSION-1-1234567890/messages
+Content-Type: application/json
+
+{
+  "message": "I'm looking for ball bearings"
+}
+
+### 23. Get Chat History
+GET {{baseUrl}}/ai/chat/sessions/SESSION-1-1234567890
+
+### 24. List User Chat Sessions
+GET {{baseUrl}}/ai/chat/sessions
+Authorization: Bearer {{token}}
+
+### 25. Process Purchase Order
+POST {{baseUrl}}/ai/process-po
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "documentContent": "Purchase Order\nItem: Ball Bearing 6203\nQuantity: 10\nPrice: $15.50 each"
+}
+
+### 26. Get User Profile
+GET {{baseUrl}}/user/profile
+Authorization: Bearer {{token}}
+
+### 27. Update User Profile
+PUT {{baseUrl}}/user/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Updated Name"
+}
+
+### 28. Get User Preferences
+GET {{baseUrl}}/user/preferences
+Authorization: Bearer {{token}}
+
+### 29. Update User Preferences
+PUT {{baseUrl}}/user/preferences
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "emailNotifications": true,
+  "smsNotifications": false,
+  "currency": "USD",
+  "theme": "dark"
+}
